@@ -54,6 +54,22 @@ class LeadEntrada(BaseModel):
     telefone: str | None = None
     origem: str | None = None
 
+DOMINIOS_PESSOAIS = {"gmail.com", "hotmail.com", "yahoo.com", "outlook.com"}
+
+
+def calcular_score(lead):
+    score = 0
+    dominio = lead["email"].split("@")[-1].lower()
+    if dominio not in DOMINIOS_PESSOAIS:
+        score += 20
+    if lead.get("empresa"):
+        score += 30
+    if lead.get("telefone"):
+        score += 20
+    if (lead.get("origem") or "").lower() == "indicacao":
+        score += 50
+    return score
+
 
 @app.get("/health")
 def health():
@@ -77,4 +93,7 @@ def criar_lead(lead: LeadEntrada):
 def listar_leads():
     with closing(conectar()) as conexao:
         linhas = conexao.execute("SELECT * FROM leads ORDER BY id").fetchall()
-    return [dict(linha) for linha in linhas]
+        leads = [dict(linha) for linha in linhas]
+        for lead in leads:
+            lead["score"] = calcular_score(lead)
+        return sorted(leads, key=lambda lead: lead["score"], reverse=True)
