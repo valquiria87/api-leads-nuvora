@@ -22,3 +22,26 @@ Documentação interativa em http://127.0.0.1:8000/docs.
 - [x] Passo 4 — testes com pytest
 - [x] Fase 2 — análise dos dados com Pandas
 - [ ] Fase 3 — modelo de ML prevendo probabilidade de agendamento
+
+## Análise dos dados (Fase 2)
+
+Base simulada de 202 leads gerada por `gerar_dados.py`, analisada com Pandas em `analise.py`.
+Taxa geral de agendamento: 31,7%.
+
+| Sinal | Taxa de agendamento |
+|---|---|
+| Origem: indicação | 51,4% |
+| E-mail corporativo | 43,9% |
+| Origem: site | 40,0% |
+| Tem empresa | 34,5% |
+| Tem telefone | 34,0% |
+| Origem: instagram | 28,6% |
+| Origem: evento | 27,3% |
+| Origem: google | 13,5% |
+
+Leitura: indicação é o sinal mais forte, seguida de e-mail corporativo.
+O score por regras já pesava nessa ordem; a análise sugere dar mais peso
+ao e-mail corporativo do que à empresa informada.
+
+Ressalva: a base é simulada e os sinais foram embutidos na geração.
+A análise confere a lógica; em dados reais, é ela que descobre os pesos.
