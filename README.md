@@ -43,5 +43,23 @@ Leitura: indicação é o sinal mais forte, seguida de e-mail corporativo.
 O score por regras já pesava nessa ordem; a análise sugere dar mais peso
 ao e-mail corporativo do que à empresa informada.
 
+## Modelo de ML (Fase 3)
+
+Regressão logística (scikit-learn) prevendo a probabilidade de um lead
+agendar, a partir de quatro sinais: e-mail corporativo, empresa informada,
+telefone informado e origem indicação. Treino em 75% da base, prova nos
+25% restantes — o modelo nunca é avaliado no que já viu.
+
+- AUC na prova: 0,672 (0,5 é chute; acima de 0,7 é modelo forte)
+- Pesos aprendidos: indicação 1,06 · e-mail corporativo 0,87 ·
+  telefone 0,44 · empresa 0,37
+
+Leitura: o modelo chegou sozinho ao mesmo ranking da análise da Fase 2
+e mostrou que e-mail corporativo pesa mais que o dobro da empresa
+informada — o score por regras pesava o contrário. Dado corrigindo regra.
+
+Ressalva: base simulada e pequena (202 leads). O próximo passo honesto
+é mais dados e mais sinais, não prometer precisão que não existe.
+
 Ressalva: a base é simulada e os sinais foram embutidos na geração.
 A análise confere a lógica; em dados reais, é ela que descobre os pesos.
