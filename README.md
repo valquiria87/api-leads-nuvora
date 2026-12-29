@@ -17,7 +17,7 @@ Documentação interativa em http://127.0.0.1:8000/docs.
 ## Roteiro de construção
 
 - [x] Passo 1 — rota `/health` funcionando
-- [ ] Passo 2 — `POST /leads` e `GET /leads` com banco de dados
+- [x] Passo 2 — `POST /leads` e `GET /leads` com banco de dados SQLite
 - [ ] Passo 3 — score por regras (quem abordar primeiro)
 - [ ] Passo 4 — testes com pytest
 - [ ] Fase 2 — análise dos dados com Pandas
