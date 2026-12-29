@@ -20,5 +20,5 @@ Documentação interativa em http://127.0.0.1:8000/docs.
 - [x] Passo 2 — `POST /leads` e `GET /leads` com banco de dados SQLite
 - [x] Passo 3 — score por regras (quem abordar primeiro)
 - [x] Passo 4 — testes com pytest
-- [ ] Fase 2 — análise dos dados com Pandas
+- [x] Fase 2 — análise dos dados com Pandas
 - [ ] Fase 3 — modelo de ML prevendo probabilidade de agendamento
