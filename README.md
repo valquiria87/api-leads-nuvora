@@ -21,7 +21,7 @@ Documentação interativa em http://127.0.0.1:8000/docs.
 - [x] Passo 3 — score por regras (quem abordar primeiro)
 - [x] Passo 4 — testes com pytest
 - [x] Fase 2 — análise dos dados com Pandas
-- [ ] Fase 3 — modelo de ML prevendo probabilidade de agendamento
+- [x] Fase 3 — modelo de ML prevendo probabilidade de agendamento
 
 ## Análise dos dados (Fase 2)
 
